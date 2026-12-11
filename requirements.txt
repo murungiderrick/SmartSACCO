@@ -3,3 +3,4 @@ Django==6.1.4
 python-dotenv==1.2.4
 sqlparse==0.6.1
 tzdata==2026.6
+psycopg[binary]==3.3.10
