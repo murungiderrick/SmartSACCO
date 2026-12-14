@@ -156,9 +156,14 @@
 
         <div class="nav-label">TECHNICAL</div>
         <nav class="nav">
+
             <a href="{% url 'admin:index' %}">Django Admin</a>
         </nav>
-
+        <div class="nav-label">TECHNICAL</div>
+        <nav class="nav">
+            <a href="{% url 'password_change' %}">Change password</a>
+            <a href="{% url 'admin:index' %}">Django Admin</a>
+        </nav>
         <div class="nav-label">ACCOUNT</div>
         <nav class="nav">
             <form method="post" action="{% url 'logout' %}">

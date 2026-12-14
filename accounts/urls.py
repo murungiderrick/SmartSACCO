@@ -2,7 +2,7 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse
 
-from accounts import views
+from accounts import password_views, views
 
 
 class SmartSACCOLoginView(auth_views.LoginView):
@@ -31,6 +31,10 @@ urlpatterns = [
         "select-sacco/",
         views.select_sacco,
         name="select_sacco",
+    ),
+     path("change-password/",
+        password_views.SmartSACCOPasswordChangeView.as_view(),
+        name="password_change",
     ),
     path(
         "logout/",
