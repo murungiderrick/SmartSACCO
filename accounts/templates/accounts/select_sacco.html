@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSACCO | Select SACCO</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #172033;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border: 1px solid #e6ebf2;
+            border-radius: 16px;
+            padding: 38px;
+            box-shadow: 0 15px 45px rgba(16, 29, 53, 0.07);
+        }
+
+        .brand {
+            text-align: center;
+            font-size: 27px;
+            font-weight: 800;
+            color: #101d35;
+            margin-bottom: 35px;
+        }
+
+        .brand span {
+            color: #20a982;
+        }
+
+        h1 {
+            font-size: 23px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7b8799;
+            font-size: 14px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .sacco-card {
+            border: 1px solid #e0e6ef;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 13px;
+        }
+
+        .sacco-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .role {
+            color: #7b8799;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #101d35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d3455;
+        }
+
+        .footer {
+            text-align: center;
+            color: #98a2b3;
+            font-size: 12px;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <div class="brand">
+            Smart<span>SACCO</span>
+        </div>
+
+        <h1>Select your SACCO</h1>
+
+        <p class="subtitle">
+            Your account belongs to multiple SACCOs.
+            Choose which organisation you want to access.
+        </p>
+
+        {% for membership in memberships %}
+            <div class="sacco-card">
+                <div class="sacco-name">
+                    {{ membership.sacco.name }}
+                </div>
+
+                <div class="role">
+                    Role: {{ membership.get_role_display }}
+                </div>
+
+                <form method="post" action="{% url 'select_sacco' %}">
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="membership_id"
+                        value="{{ membership.id }}"
+                    >
+
+                    <button type="submit">
+                        Continue to this SACCO
+                    </button>
+                </form>
+            </div>
+        {% empty %}
+            <p>No active SACCO memberships were found.</p>
+        {% endfor %}
+
+        <div class="footer">
+            SmartSACCO Management Platform
+        </div>
+
+    </main>
+</body>
+</html>
