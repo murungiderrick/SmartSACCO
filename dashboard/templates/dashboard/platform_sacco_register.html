@@ -1,0 +1,46 @@
+{% extends "dashboard/platform_base.html" %}
+
+{% block content %}
+<div class="welcome">
+    <h1>Register a SACCO</h1>
+    <p>New SACCOs start as active. You can assign their first administrator afterwards.</p>
+</div>
+
+<section class="panel form-panel">
+    {% if form.non_field_errors %}
+    <div class="message message-error">
+        {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">SACCO name</label>
+            <input type="text" name="{{ form.name.html_name }}" id="{{ form.name.id_for_label }}"
+                   value="{{ form.name.value|default_if_none:'' }}" maxlength="200"
+                   placeholder="For example: Kampala Teachers SACCO" required autofocus>
+            {% for error in form.name.errors %}
+            <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.short_code.id_for_label }}">Short code</label>
+            <input type="text" name="{{ form.short_code.html_name }}" id="{{ form.short_code.id_for_label }}"
+                   value="{{ form.short_code.value|default_if_none:'' }}" maxlength="30"
+                   placeholder="For example: kampala-teachers" required>
+            <div class="help">Lowercase letters and digits, with single hyphens between groups.</div>
+            {% for error in form.short_code.errors %}
+            <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="button button-primary">Register SACCO</button>
+            <a href="{% url 'platform_sacco_list' %}" class="button button-secondary">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

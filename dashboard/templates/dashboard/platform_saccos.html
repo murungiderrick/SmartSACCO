@@ -1,0 +1,78 @@
+{% extends "dashboard/platform_base.html" %}
+
+{% block content %}
+<div class="page-actions">
+    <div class="welcome" style="margin-bottom: 0;">
+        <h1>SACCOs</h1>
+        <p>Every SACCO registered on the platform.</p>
+    </div>
+    <a href="{% url 'platform_sacco_register' %}" class="button button-primary">Register SACCO</a>
+</div>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>NAME</th>
+                    <th>SHORT CODE</th>
+                    <th>STATUS</th>
+                    <th>MEMBERSHIPS</th>
+                    <th>REGISTERED</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sacco in saccos %}
+                <tr>
+                    <td>{{ sacco.name }}</td>
+                    <td>{{ sacco.short_code }}</td>
+                    <td>
+                        <span class="badge badge-{{ sacco.status }}">{{ sacco.get_status_display }}</span>
+                    </td>
+                    <td>{{ sacco.membership_count }}</td>
+                    <td>{{ sacco.created_at|date:"d M Y" }}</td>
+                    <td>
+                        {% if sacco.status == "active" %}
+                        <form method="post" action="{% url 'platform_sacco_status' sacco.id %}" class="inline-form"
+                              data-confirm="Suspend {{ sacco.name }}? Its users will lose access until it is reactivated."
+                              onsubmit="return confirm(this.dataset.confirm);">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="suspend">
+                            <button type="submit" class="button button-small button-warning">Suspend</button>
+                        </form>
+                        {% elif sacco.status == "suspended" %}
+                        <form method="post" action="{% url 'platform_sacco_status' sacco.id %}" class="inline-form"
+                              data-confirm="Reactivate {{ sacco.name }}?"
+                              onsubmit="return confirm(this.dataset.confirm);">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="reactivate">
+                            <button type="submit" class="button button-small button-secondary">Reactivate</button>
+                        </form>
+                        {% endif %}
+
+                        {% if sacco.status != "closed" %}
+                        <form method="post" action="{% url 'platform_sacco_status' sacco.id %}" class="inline-form"
+                              data-confirm="Close {{ sacco.name }} permanently? This cannot be undone from the platform."
+                              onsubmit="return confirm(this.dataset.confirm);">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="close">
+                            <button type="submit" class="button button-small button-danger">Close</button>
+                        </form>
+                        {% else %}
+                        <span class="help">No actions available</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty">
+                        No SACCOs have been registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
