@@ -1,0 +1,65 @@
+{% extends "dashboard/platform_base.html" %}
+
+{% block content %}
+<div class="welcome">
+    <h1>Add administrator</h1>
+    <p>Assign the administrator for <strong>{{ sacco.name }}</strong> ({{ sacco.short_code }}).</p>
+</div>
+
+<section class="panel form-panel">
+    {% if form.non_field_errors %}
+    <div class="message message-error">
+        {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" novalidate autocomplete="off">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Email address</label>
+            <input type="email" name="{{ form.email.html_name }}" id="{{ form.email.id_for_label }}"
+                   value="{{ form.email.value|default_if_none:'' }}" maxlength="254"
+                   placeholder="For example: manager@example.com" required autofocus>
+            <div class="help">If this email already belongs to a SACCO user, that account is used as it is. Its name and password are not changed, and the fields below are ignored.</div>
+            {% for error in form.email.errors %}
+            <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.full_name.id_for_label }}">Full name</label>
+            <input type="text" name="{{ form.full_name.html_name }}" id="{{ form.full_name.id_for_label }}"
+                   value="{{ form.full_name.value|default_if_none:'' }}" maxlength="200">
+            <div class="help">Needed only when this email does not have an account yet.</div>
+            {% for error in form.full_name.errors %}
+            <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.temporary_password.id_for_label }}">Temporary password</label>
+            <input type="password" name="{{ form.temporary_password.html_name }}" id="{{ form.temporary_password.id_for_label }}"
+                   autocomplete="new-password">
+            <div class="help">At least 12 characters. The person must choose a new password when they first sign in. Share this one through a secure channel.</div>
+            {% for error in form.temporary_password.errors %}
+            <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.temporary_password_confirm.id_for_label }}">Confirm temporary password</label>
+            <input type="password" name="{{ form.temporary_password_confirm.html_name }}" id="{{ form.temporary_password_confirm.id_for_label }}"
+                   autocomplete="new-password">
+            {% for error in form.temporary_password_confirm.errors %}
+            <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="button button-primary">Add administrator</button>
+            <a href="{% url 'platform_sacco_list' %}" class="button button-secondary">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

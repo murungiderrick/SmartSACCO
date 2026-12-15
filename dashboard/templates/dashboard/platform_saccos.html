@@ -34,6 +34,7 @@
                     <td>{{ sacco.created_at|date:"d M Y" }}</td>
                     <td>
                         {% if sacco.status == "active" %}
+                        <a href="{% url 'platform_sacco_add_administrator' sacco.id %}" class="button button-small button-secondary">Add administrator</a>
                         <form method="post" action="{% url 'platform_sacco_status' sacco.id %}" class="inline-form"
                               data-confirm="Suspend {{ sacco.name }}? Its users will lose access until it is reactivated."
                               onsubmit="return confirm(this.dataset.confirm);">
