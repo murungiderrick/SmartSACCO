@@ -140,6 +140,11 @@ class Membership(models.Model):
                 ),
                 name="tenancy_membership_status_valid",
             ),
+            models.UniqueConstraint(
+                fields=["sacco"],
+                condition=models.Q(role="sacco_admin", status="active"),
+                name="tenancy_membership_one_active_admin_per_sacco",
+            ),
         ]
 
     def __str__(self):
